@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Les Dessins de Mathias</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <div class="deco deco-1">🌟</div>
+  <div class="deco deco-2">🎨</div>
+  <div class="deco deco-3">🖍️</div>
+  <div class="deco deco-4">🦋</div>
+  <div class="deco deco-5">☁️</div>
+  <div class="deco deco-6">🌈</div>
+
+  <header class="header">
+    <div class="header-top">
+      <div class="header-photo-wrapper">
+        <img src="images/mathias.jpg" alt="Mathias" class="header-photo">
+      </div>
+      <div class="header-text">
+        <span class="header-emoji">🎨</span>
+        <h1><span class="color1">L</span><span class="color2">e</span><span class="color3">s</span> <span class="color4">D</span><span class="color5">e</span><span class="color6">s</span><span class="color1">s</span><span class="color2">i</span><span class="color3">n</span><span class="color4">s</span> <span class="color5">d</span><span class="color6">e</span> <span class="color1">M</span><span class="color2">a</span><span class="color3">t</span><span class="color4">h</span><span class="color5">i</span><span class="color6">a</span><span class="color1">s</span></h1>
+      </div>
+    </div>
+    <p class="header-subtitle">Choisis ton univers !</p>
+  </header>
+
+  <main class="landing">
+    <div class="landing-intro">
+      <h2>Dans quel monde veux-tu dessiner ?</h2>
+      <p>Chaque univers a sa propre galerie magique</p>
+    </div>
+
+    <div class="universe-grid" id="universe-grid">
+      <!-- Built-in + custom cards rendered by JS -->
+    </div>
+  </main>
+
+  <!-- Create Universe Modal -->
+  <div id="create-overlay" class="modal-overlay">
+    <button class="modal-close" onclick="closeCreateModal()">&times;</button>
+    <div class="modal-content create-modal">
+      <div class="create-modal-header">
+        <h2>Creer un nouvel univers</h2>
+        <p>Personnalise ta galerie !</p>
+      </div>
+
+      <div class="create-modal-body">
+        <!-- Emoji Picker -->
+        <div class="form-group">
+          <label>Choisis une icone</label>
+          <div class="emoji-picker" id="emoji-picker">
+            <span class="emoji-pick selected" data-emoji="🦄">🦄</span>
+            <span class="emoji-pick" data-emoji="🏎️">🏎️</span>
+            <span class="emoji-pick" data-emoji="🦖">🦖</span>
+            <span class="emoji-pick" data-emoji="🧙">🧙</span>
+            <span class="emoji-pick" data-emoji="🤖">🤖</span>
+            <span class="emoji-pick" data-emoji="🧜">🧜</span>
+            <span class="emoji-pick" data-emoji="🐱">🐱</span>
+            <span class="emoji-pick" data-emoji="🦁">🦁</span>
+            <span class="emoji-pick" data-emoji="🐙">🐙</span>
+            <span class="emoji-pick" data-emoji="🎪">🎪</span>
+            <span class="emoji-pick" data-emoji="🏴‍☠️">🏴‍☠️</span>
+            <span class="emoji-pick" data-emoji="🧚">🧚</span>
+            <span class="emoji-pick" data-emoji="⚽">⚽</span>
+            <span class="emoji-pick" data-emoji="🎸">🎸</span>
+            <span class="emoji-pick" data-emoji="🌸">🌸</span>
+            <span class="emoji-pick" data-emoji="🐶">🐶</span>
+            <span class="emoji-pick" data-emoji="🦕">🦕</span>
+            <span class="emoji-pick" data-emoji="🏰">🏰</span>
+            <span class="emoji-pick" data-emoji="🎭">🎭</span>
+            <span class="emoji-pick" data-emoji="🌊">🌊</span>
+          </div>
+        </div>
+
+        <!-- Name -->
+        <div class="form-group">
+          <label for="create-name">Nom de l'univers</label>
+          <input type="text" id="create-name" placeholder="Ex: Dinosaures, Pirates, Fees..." maxlength="20">
+        </div>
+
+        <!-- Description -->
+        <div class="form-group">
+          <label for="create-desc">Description</label>
+          <input type="text" id="create-desc" placeholder="Ex: Le monde perdu des dinos !" maxlength="40">
+        </div>
+
+        <!-- Color Theme -->
+        <div class="form-group">
+          <label>Couleur du theme</label>
+          <div class="theme-picker" id="theme-picker">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+      </div>
+
+      <div class="create-modal-footer">
+        <button class="btn btn-outline" onclick="closeCreateModal()">Annuler</button>
+        <button class="btn btn-primary" id="create-save-btn" onclick="saveNewUnivers()">Creer !</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Delete Universe Confirm -->
+  <div id="delete-univers-overlay" class="confirm-overlay">
+    <div class="confirm-dialog">
+      <h3>Supprimer cet univers ?</h3>
+      <p>Tous les dessins de cet univers seront aussi supprimes.</p>
+      <div class="confirm-dialog-actions">
+        <button class="btn btn-outline" onclick="closeDeleteUnivers()">Annuler</button>
+        <button class="btn btn-danger" id="delete-univers-btn">Supprimer</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/db.js"></script>
+  <script>
+    let selectedEmoji = '🦄';
+    let selectedTheme = 'ocean';
+    let deleteTargetId = null;
+
+    function goTo(univers) {
+      window.location.href = 'gallery.html?univers=' + encodeURIComponent(univers);
+    }
+
+    function renderCards() {
+      const grid = document.getElementById('universe-grid');
+      grid.innerHTML = '';
+
+      // Built-in cards
+      const builtins = Object.values(BUILTIN_UNIVERS);
+      builtins.forEach(u => {
+        const theme = COLOR_THEMES[u.theme];
+        grid.appendChild(createCard(u, theme, false));
+      });
+
+      // Custom cards
+      const customs = getCustomUnivers();
+      customs.forEach(u => {
+        const theme = COLOR_THEMES[u.theme] || COLOR_THEMES.fire;
+        grid.appendChild(createCard(u, theme, true));
+      });
+
+      // "Add new" card
+      const addCard = document.createElement('div');
+      addCard.className = 'universe-card card-add';
+      addCard.onclick = openCreateModal;
+      addCard.innerHTML = `
+        <div class="universe-card-icon">➕</div>
+        <div class="universe-card-name">Creer</div>
+        <div class="universe-card-desc">Invente ton propre univers !</div>
+      `;
+      grid.appendChild(addCard);
+
+      // Update counts
+      countByUnivers().then(counts => {
+        document.querySelectorAll('[data-count-id]').forEach(el => {
+          const id = el.dataset.countId;
+          const n = counts[id] || 0;
+          el.textContent = n + (n > 1 ? ' dessins' : ' dessin');
+        });
+      });
+    }
+
+    function createCard(u, theme, isCustom) {
+      const card = document.createElement('div');
+      card.className = 'universe-card';
+      card.style.background = theme.gradient;
+      card.style.boxShadow = '0 6px 20px ' + theme.color1 + '55';
+      if (!theme.dark) {
+        card.style.color = '#333';
+        card.style.textShadow = '1px 1px 2px rgba(255,255,255,0.4)';
+      }
+      card.onclick = () => goTo(u.id);
+
+      let deleteBtn = '';
+      if (isCustom) {
+        deleteBtn = '<button class="card-delete-btn" title="Supprimer">✕</button>';
+      }
+
+      card.innerHTML = `
+        ${deleteBtn}
+        <div class="universe-card-icon">${u.icon}</div>
+        <div class="universe-card-name">${u.name}</div>
+        <div class="universe-card-desc">${u.desc || ''}</div>
+        <div class="universe-card-count" data-count-id="${u.id}">0 dessin</div>
+      `;
+
+      if (isCustom) {
+        const delBtn = card.querySelector('.card-delete-btn');
+        delBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          deleteTargetId = u.id;
+          document.getElementById('delete-univers-overlay').classList.add('active');
+        });
+      }
+
+      return card;
+    }
+
+    // Create modal
+    function openCreateModal() {
+      document.getElementById('create-overlay').classList.add('active');
+      document.body.style.overflow = 'hidden';
+      renderThemePicker();
+    }
+
+    function closeCreateModal() {
+      document.getElementById('create-overlay').classList.remove('active');
+      document.body.style.overflow = '';
+      document.getElementById('create-name').value = '';
+      document.getElementById('create-desc').value = '';
+    }
+
+    // Emoji picker
+    document.getElementById('emoji-picker').addEventListener('click', (e) => {
+      const pick = e.target.closest('.emoji-pick');
+      if (!pick) return;
+      document.querySelectorAll('.emoji-pick').forEach(p => p.classList.remove('selected'));
+      pick.classList.add('selected');
+      selectedEmoji = pick.dataset.emoji;
+    });
+
+    // Theme picker
+    function renderThemePicker() {
+      const picker = document.getElementById('theme-picker');
+      picker.innerHTML = '';
+      Object.entries(COLOR_THEMES).forEach(([key, theme]) => {
+        const swatch = document.createElement('div');
+        swatch.className = 'theme-swatch' + (key === selectedTheme ? ' selected' : '');
+        swatch.style.background = theme.gradient;
+        swatch.dataset.theme = key;
+        swatch.innerHTML = '<span class="theme-swatch-label">' + theme.label + '</span>';
+        swatch.addEventListener('click', () => {
+          document.querySelectorAll('.theme-swatch').forEach(s => s.classList.remove('selected'));
+          swatch.classList.add('selected');
+          selectedTheme = key;
+        });
+        picker.appendChild(swatch);
+      });
+    }
+
+    // Save
+    function saveNewUnivers() {
+      const name = document.getElementById('create-name').value.trim();
+      const desc = document.getElementById('create-desc').value.trim();
+      if (!name) {
+        document.getElementById('create-name').focus();
+        return;
+      }
+      const id = 'custom-' + Date.now();
+      saveCustomUnivers({
+        id: id,
+        name: name,
+        icon: selectedEmoji,
+        desc: desc || 'Mon univers personnalise',
+        theme: selectedTheme,
+        builtin: false
+      });
+      closeCreateModal();
+      selectedEmoji = '🦄';
+      selectedTheme = 'ocean';
+      renderCards();
+    }
+
+    // Delete universe
+    document.getElementById('delete-univers-btn').addEventListener('click', () => {
+      if (!deleteTargetId) return;
+      deleteCustomUnivers(deleteTargetId);
+      deleteDrawingsByUnivers(deleteTargetId).then(() => {
+        closeDeleteUnivers();
+        renderCards();
+      });
+    });
+
+    function closeDeleteUnivers() {
+      document.getElementById('delete-univers-overlay').classList.remove('active');
+      deleteTargetId = null;
+    }
+
+    // Escape key
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeCreateModal();
+        closeDeleteUnivers();
+      }
+    });
+
+    // Init
+    renderCards();
+  </script>
+</body>
+</html>

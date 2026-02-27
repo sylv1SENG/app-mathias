@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ajouter un dessin — Les Dessins de Mathias</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Floating decorative shapes -->
+  <div class="deco deco-1"></div>
+  <div class="deco deco-2"></div>
+  <div class="deco deco-3"></div>
+  <div class="deco deco-4"></div>
+  <div class="deco deco-5"></div>
+  <div class="deco deco-6"></div>
+
+  <header id="upload-header" class="header">
+    <a id="back-btn" href="gallery.html" class="header-back">←</a>
+    <h1 id="upload-title">📸 Nouveau dessin</h1>
+    <p id="upload-subtitle" class="header-subtitle">Ajoute un dessin</p>
+  </header>
+
+  <main class="upload-container">
+
+    <!-- Upload Area -->
+    <div id="upload-area" class="upload-area">
+      <div class="upload-area-icon">📷</div>
+      <p>Prends une photo ou choisis un fichier</p>
+      <div class="upload-buttons">
+        <button id="camera-btn" class="btn btn-primary">📸 Photo</button>
+        <button id="pick-btn" class="btn btn-outline">📁 Fichier</button>
+      </div>
+      <input type="file" id="camera-input" accept="image/*" capture="environment">
+      <input type="file" id="file-input" accept="image/*">
+    </div>
+
+    <!-- Preview Section -->
+    <div id="preview-section" class="preview-section">
+
+      <div class="preview-container">
+        <div id="preview-wrapper" class="preview-wrapper frame-classique">
+          <img id="preview-img" src="" alt="Apercu du dessin">
+        </div>
+      </div>
+
+      <!-- Frame Selector -->
+      <div class="frame-selector">
+        <h3>🖼️ Choisis un cadre</h3>
+        <div class="frame-options">
+
+          <div class="frame-option selected" data-frame="frame-classique">
+            <div class="frame-option-preview">
+              <div class="frame-thumb frame-classique"></div>
+            </div>
+            <div class="frame-option-label">Classique</div>
+          </div>
+
+          <div class="frame-option" data-frame="frame-dore">
+            <div class="frame-option-preview">
+              <div class="frame-thumb frame-dore"></div>
+            </div>
+            <div class="frame-option-label">Dore</div>
+          </div>
+
+          <div class="frame-option" data-frame="frame-arc-en-ciel">
+            <div class="frame-option-preview">
+              <div class="frame-thumb frame-arc-en-ciel"></div>
+            </div>
+            <div class="frame-option-label">Arc-en-ciel</div>
+          </div>
+
+          <div class="frame-option" data-frame="frame-tableau-noir">
+            <div class="frame-option-preview">
+              <div class="frame-thumb frame-tableau-noir"></div>
+            </div>
+            <div class="frame-option-label">Tableau noir</div>
+          </div>
+
+          <div class="frame-option" data-frame="frame-etoiles">
+            <div class="frame-option-preview">
+              <div class="frame-thumb frame-etoiles"></div>
+            </div>
+            <div class="frame-option-label">Etoiles</div>
+          </div>
+
+          <div class="frame-option" data-frame="frame-galerie">
+            <div class="frame-option-preview">
+              <div class="frame-thumb frame-galerie"></div>
+            </div>
+            <div class="frame-option-label">Galerie</div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Form Fields -->
+      <div class="form-group">
+        <label for="drawing-title">Titre du dessin</label>
+        <input type="text" id="drawing-title" placeholder="Ex: Mon super dragon">
+      </div>
+
+      <div class="form-group">
+        <label for="drawing-artist">Artiste</label>
+        <input type="text" id="drawing-artist" placeholder="Ex: Mathias" value="Mathias">
+      </div>
+
+      <!-- Save Button -->
+      <div class="save-btn-container">
+        <button id="save-btn" class="btn btn-primary">💾 Enregistrer dans la galerie</button>
+      </div>
+
+    </div>
+
+  </main>
+
+  <script src="js/db.js"></script>
+  <script src="js/upload.js"></script>
+</body>
+</html>

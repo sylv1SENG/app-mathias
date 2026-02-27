@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Galerie — Les Dessins de Mathias</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Floating decorative shapes -->
+  <div class="deco deco-1"></div>
+  <div class="deco deco-2"></div>
+  <div class="deco deco-3"></div>
+  <div class="deco deco-4"></div>
+  <div class="deco deco-5"></div>
+  <div class="deco deco-6"></div>
+
+  <header id="gallery-header" class="header header-inner">
+    <a id="back-btn" href="index.html" class="header-back">←</a>
+    <h1 id="gallery-title">Galerie</h1>
+    <p id="gallery-subtitle" class="header-subtitle">Galerie</p>
+  </header>
+
+  <main class="gallery">
+    <div id="empty-state" class="empty-state" style="display: none;">
+      <div id="empty-icon" class="empty-state-icon">🖼️</div>
+      <h2>Pas encore de dessins !</h2>
+      <p>Ajoute ton premier chef-d'oeuvre dans cet univers.</p>
+      <a id="empty-btn" href="upload.html" class="btn btn-primary">📸 Ajouter un dessin</a>
+    </div>
+
+    <div id="gallery-grid" class="gallery-grid"></div>
+  </main>
+
+  <a id="fab" href="upload.html" class="fab" title="Ajouter un dessin">+</a>
+
+  <!-- Lightbox Modal -->
+  <div id="modal-overlay" class="modal-overlay">
+    <button id="modal-close" class="modal-close">&times;</button>
+    <div class="modal-content">
+      <div class="modal-image">
+        <div id="modal-wrapper" class="preview-wrapper">
+          <img id="modal-image" src="" alt="Dessin">
+        </div>
+      </div>
+      <div class="modal-info">
+        <h3 id="modal-title"></h3>
+        <p id="modal-artist"></p>
+        <p id="modal-date" style="font-size:0.8rem; margin-top:4px;"></p>
+      </div>
+      <div class="modal-actions">
+        <button id="modal-download" class="btn btn-outline">📥 Telecharger</button>
+        <button id="modal-delete" class="btn btn-danger">🗑️ Supprimer</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Confirm Delete Dialog -->
+  <div id="confirm-overlay" class="confirm-overlay">
+    <div class="confirm-dialog">
+      <h3>Supprimer ce dessin ?</h3>
+      <p>Cette action est irreversible.</p>
+      <div class="confirm-dialog-actions">
+        <button id="confirm-no" class="btn btn-outline">Annuler</button>
+        <button id="confirm-yes" class="btn btn-danger">Supprimer</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/db.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
